@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="p-4 p-md-5 mb-4 text-white rounded bg-primary">
+    <div class="col-md-8 px-0">
+      <h1 class="display-6">Find your next opportunity</h1>
+      <p class="lead my-3">HyrVerse connects ambitious students with great companies. Students apply with one click. Recruiters post roles and manage applications effortlessly.</p>
+      {% if not current_user.is_authenticated %}
+      <p class="lead mb-0"><a href="{{ url_for('auth.register') }}" class="btn btn-light btn-get-started">Get Started</a></p>
+      {% else %}
+      <p class="lead mb-0"><a href="{{ url_for('jobs.dashboard') }}" class="btn btn-light">Go to dashboard</a></p>
+      {% endif %}
+    </div>
+  </div>
+
+  <h2 class="h4 mb-3">Latest Jobs</h2>
+  <div class="row g-3">
+    {% for job in jobs %}
+      <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title">{{ job.title }}</h5>
+            <h6 class="card-subtitle mb-2 text-muted">{{ job.company_name }} • {{ job.location }}</h6>
+            <p class="card-text text-truncate">{{ job.description }}</p>
+            <a href="{{ url_for('jobs.job_detail', job_id=job._id) }}" class="card-link">View details</a>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <div class="col-12">
+        <div class="alert alert-light border">No jobs yet. Recruiters, <a href="{{ url_for('jobs.new_job') }}">post the first job</a>!</div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <hr class="my-5">
+
+  <section class="mb-5">
+    <h2 class="h4 mb-4">Why HyrVerse?</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="h-100 p-4 border rounded-3 bg-white">
+          <div class="feature-icon mb-3">🎯</div>
+          <h5>Targeted Opportunities</h5>
+          <p class="text-muted mb-0">Students discover curated roles with clear expectations, locations, and responsibilities.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="h-100 p-4 border rounded-3 bg-white">
+          <div class="feature-icon mb-3">⚡</div>
+          <h5>Effortless Applications</h5>
+          <p class="text-muted mb-0">Apply with a cover letter and resume upload — track statuses in your dashboard.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="h-100 p-4 border rounded-3 bg-white">
+          <div class="feature-icon mb-3">🔐</div>
+          <h5>Secure and Private</h5>
+          <p class="text-muted mb-0">Your data stays safe. Only the job’s recruiter can access your application documents.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-5">
+    <h2 class="h4 mb-4">Get Started</h2>
+    <div class="row g-4 align-items-stretch">
+      <div class="col-md-6">
+        <div class="h-100 p-4 border rounded-3 bg-light">
+          <h5 class="mb-2">For Students</h5>
+          <p class="text-muted">Create an account, browse jobs, and apply in minutes. Keep track of your application statuses from one dashboard.</p>
+          <a href="{{ url_for('auth.register') }}" class="btn btn-primary">Join as Student</a>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="h-100 p-4 border rounded-3 bg-light">
+          <h5 class="mb-2">For Recruiters</h5>
+          <p class="text-muted">Post openings, manage incoming applications, and update statuses to streamline your hiring process.</p>
+          {% if current_user.is_authenticated and current_user.role == 'recruiter' %}
+            <a href="{{ url_for('jobs.new_job') }}" class="btn btn-primary">Post a Job</a>
+          {% else %}
+            <a href="{{ url_for('auth.register') }}" class="btn btn-primary">Create Recruiter Account</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-4">
+    <div class="p-4 p-md-5 bg-white border rounded-3 text-center">
+      <h3 class="fw-semibold mb-2">Ready to explore opportunities?</h3>
+      <p class="text-muted mb-3">Sign up for free and start today.</p>
+      <a href="{{ url_for('auth.register') }}" class="btn btn-primary">Create your account</a>
+    </div>
+  </section>
+{% endblock %}

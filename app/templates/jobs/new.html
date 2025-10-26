@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2 class="mb-3">Post a Job</h2>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="mb-3">
+      {{ form.title.label(class_='form-label') }}
+      {{ form.title(class_='form-control') }}
+      {% for e in form.title.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="mb-3">
+      {{ form.company_name.label(class_='form-label') }}
+      {{ form.company_name(class_='form-control') }}
+      {% for e in form.company_name.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="mb-3">
+      {{ form.location.label(class_='form-label') }}
+      {{ form.location(class_='form-control') }}
+      {% for e in form.location.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="mb-3">
+      {{ form.description.label(class_='form-label') }}
+      {{ form.description(class_='form-control', rows=8) }}
+      {% for e in form.description.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+    </div>
+    {{ form.submit(class_='btn btn-primary') }}
+  </form>
+{% endblock %}
+

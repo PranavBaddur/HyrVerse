@@ -1,0 +1,51 @@
+/* HyrVerse theme overrides */
+:root {
+  --hyr-red: #ff0000; /* brand red for Hyr */
+  --hyr-black: #111111;
+  --bs-primary: var(--hyr-red);
+}
+ 
+/* Sticky footer layout */
+html, body { height: 100%; }
+body { display: flex; min-height: 100vh; flex-direction: column; padding-bottom: 40px; }
+main, main.container { flex: 1 0 auto; }
+
+
+.navbar-brand.hyrverse-brand { font-weight: 700; letter-spacing: 0.5px; text-decoration: none; }
+/* Force split colors for brand text regardless of link states */
+.hyrverse-brand .hyr { color: var(--hyr-red) !important; }
+.hyrverse-brand .verse { color: var(--hyr-black) !important; }
+.hyrverse-brand:link .hyr, .hyrverse-brand:visited .hyr, .hyrverse-brand:hover .hyr, .hyrverse-brand:active .hyr { color: var(--hyr-red) !important; }
+.hyrverse-brand:link .verse, .hyrverse-brand:visited .verse, .hyrverse-brand:hover .verse, .hyrverse-brand:active .verse { color: var(--hyr-black) !important; }
+
+/* Footer brand too */
+.site-footer .hyrverse-brand .hyr { color: var(--hyr-red) !important; }
+.site-footer .hyrverse-brand .verse { color: var(--hyr-black) !important; }
+.site-footer .hyrverse-brand:hover .hyr, .site-footer .hyrverse-brand:active .hyr, .site-footer .hyrverse-brand:visited .hyr { color: var(--hyr-red) !important; }
+.site-footer .hyrverse-brand:hover .verse, .site-footer .hyrverse-brand:active .verse, .site-footer .hyrverse-brand:visited .verse { color: var(--hyr-black) !important; }
+
+/* Buttons */
+.btn-primary { background-color: var(--hyr-red); border-color: var(--hyr-red); margin-left: 4px; }
+.btn-light { border-color: var(--hyr-red); color: var(--hyr-red); }
+
+/* Links */
+a { color: var(--hyr-red); }
+a:hover { color: #b71c1c; }
+
+/* Footer */
+.site-footer { font-size: 0.95rem; }
+.site-footer a { text-decoration: none; }
+.site-footer { margin-top: auto; width: 100%; }
+
+/* Homepage */
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--hyr-red);
+  color: #fff;
+  font-size: 1.25rem;
+}

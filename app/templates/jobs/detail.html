@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="row">
+    <div class="col-md-8">
+      <h2>{{ job.title }}</h2>
+      <p class="text-muted">{{ job.company_name }} • {{ job.location }}</p>
+      <hr>
+      <p style="white-space: pre-line">{{ job.description }}</p>
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h6 class="card-title">Apply</h6>
+          {% if current_user.is_authenticated and current_user.role == 'student' %}
+            <a class="btn btn-primary w-100" href="{{ url_for('jobs.apply_to_job', job_id=job._id) }}">Apply now</a>
+          {% elif not current_user.is_authenticated %}
+            <a class="btn btn-primary w-100" href="{{ url_for('auth.login') }}">Login to apply</a>
+          {% else %}
+            <div class="text-muted small">Only students can apply.</div>
+          {% endif %}
+          {% if current_user.is_authenticated and current_user.role == 'recruiter' and job.recruiter_id == current_user.get_id() %}
+            <hr>
+            <a class="btn btn-outline-secondary w-100" href="{{ url_for('jobs.job_applications', job_id=job._id) }}">View applications</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

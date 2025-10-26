@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2 class="mb-1">Applications</h2>
+  <div class="text-muted mb-3">For: {{ job.title }} — {{ job.company_name }} ({{ job.location }})</div>
+  <div class="list-group">
+    {% for app in applications %}
+      <div class="list-group-item">
+        <div class="d-flex w-100 justify-content-between align-items-center">
+          <div>
+            <h6 class="mb-1">{{ app.student.name }}</h6>
+            <small class="text-muted">{{ app.created_at.strftime('%Y-%m-%d %H:%M') if app.created_at else '' }}</small>
+          </div>
+          <div>
+            <span class="badge text-bg-secondary">{{ app.status }}</span>
+          </div>
+        </div>
+        <p class="mb-1 mt-2"><strong>Cover Letter:</strong></p>
+        <p class="mb-2" style="white-space: pre-line">{{ app.cover_letter or '—' }}</p>
+        <div class="d-flex gap-2 align-items-center flex-wrap">
+          {% if app.resume_filename %}
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('jobs.download_resume', application_id=app._id) }}">Download Resume</a>
+          {% endif %}
+          <form method="post" action="{{ url_for('jobs.update_application_status', application_id=app._id) }}" class="d-flex gap-2 align-items-center">
+            {{ status_form.csrf_token }}
+            <select name="status" class="form-select form-select-sm">
+              <option value="submitted" {% if app.status == 'submitted' %}selected{% endif %}>Submitted</option>
+              <option value="accepted" {% if app.status == 'accepted' %}selected{% endif %}>Accepted</option>
+              <option value="rejected" {% if app.status == 'rejected' %}selected{% endif %}>Rejected</option>
+              <option value="ignored" {% if app.status == 'ignored' %}selected{% endif %}>Ignored</option>
+            </select>
+            <button class="btn btn-sm btn-outline-success" type="submit">Update</button>
+          </form>
+        </div>
+      </div>
+    {% else %}
+      <div class="list-group-item"><em>No applications yet.</em></div>
+    {% endfor %}
+  </div>
+{% endblock %}

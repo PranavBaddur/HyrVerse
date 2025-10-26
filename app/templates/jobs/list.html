@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2 class="mb-3">Job Listings</h2>
+  <div class="list-group">
+    {% for job in jobs %}
+      <a class="list-group-item list-group-item-action" href="{{ url_for('jobs.job_detail', job_id=job._id) }}">
+        <div class="d-flex w-100 justify-content-between">
+          <h6 class="mb-1">{{ job.title }}</h6>
+          <small class="text-muted">{{ job.company_name }} • {{ job.location }}</small>
+        </div>
+        <p class="mb-1 text-truncate">{{ job.description }}</p>
+      </a>
+    {% else %}
+      <div class="list-group-item"><em>No jobs found.</em></div>
+    {% endfor %}
+  </div>
+{% endblock %}

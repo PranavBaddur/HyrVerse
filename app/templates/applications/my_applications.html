@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+  {% if apply_mode %}
+    <h2 class="mb-3">Apply to {{ job.title }}</h2>
+    <form method="post" enctype="multipart/form-data" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="mb-3">
+        {{ form.cover_letter.label(class_='form-label') }}
+        {{ form.cover_letter(class_='form-control', rows=8) }}
+        {% for e in form.cover_letter.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="mb-3">
+        {{ form.resume.label(class_='form-label') }}
+        {{ form.resume(class_='form-control') }}
+        {% for e in form.resume.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+      {{ form.submit(class_='btn btn-primary') }}
+    </form>
+  {% else %}
+    <h2 class="mb-3">My Applications</h2>
+    <div class="list-group">
+      {% for app in applications %}
+        <div class="list-group-item">
+          <div class="d-flex w-100 justify-content-between">
+            <h6 class="mb-1">{{ app.job.title }}</h6>
+            <small class="text-muted">{{ app.job.company_name }} • {{ app.job.location }}</small>
+          </div>
+          <small>Status: {{ app.status }}</small>
+          {% if app.resume_filename %}
+            <div><a href="{{ url_for('jobs.download_resume', application_id=app.id) }}">Download my resume</a></div>
+          {% endif %}
+        </div>
+      {% else %}
+        <div class="list-group-item"><em>No applications yet.</em></div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endblock %}
+

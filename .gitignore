@@ -1,0 +1,36 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Environment variables / secrets
+.env
+.flaskenv
+
+# Flask instance folder (configs, uploads if used)
+instance/
+
+# Local databases and state
+*.sqlite3
+*.sqlite
+*.db
+jobportal.db
+
+# User uploads and generated files
+uploads/
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Logs
+*.log
+
